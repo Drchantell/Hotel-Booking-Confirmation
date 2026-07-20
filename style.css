@@ -1,0 +1,343 @@
+:root {
+    --clr-primary-400: hsl(228, 39%, 23%);
+    --clr-neutral-100: hsl(0, 0%, 100%);
+    --clr-neutral-200: hsl(210, 20%, 98%);
+    --clr-neutral-400: hsl(214, 16%, 65%);
+    --clr-neutral-900: hsl(218, 24%, 12%);
+    --clr-success-400: hsl(145, 63%, 42%);
+    --ff-primary: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-bold: 700;
+    --br-card: 16px;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+blockquote,
+cite {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--ff-primary);
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: var(--clr-neutral-200);
+    color: var(--clr-neutral-900);
+    min-height: 100vh;
+}
+
+ul[role="list"] {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(100% - 2rem, 1100px);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--clr-primary-400);
+    color: var(--clr-neutral-100);
+    padding: 0.5rem 1rem;
+    z-index: 999;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.text-muted {
+    color: var(--clr-neutral-400);
+    font-size: 0.875rem;
+}
+
+.primary-header {
+    background-color: var(--clr-neutral-100);
+    padding-block: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 32px;
+}
+
+.menu-toggle-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-navigation ul {
+    display: flex;
+    gap: 2rem;
+}
+
+.primary-navigation a {
+    text-decoration: none;
+    color: var(--clr-neutral-900);
+    font-weight: var(--fw-medium);
+}
+
+.confirmation-container {
+    padding-block: 3rem;
+}
+
+.success-banner {
+    background-color: var(--clr-neutral-100);
+    border-left: 5px solid var(--clr-success-400);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.success-banner h1 {
+    font-size: 1.5rem;
+    color: var(--clr-primary-400);
+}
+
+.booking-layout-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--clr-neutral-100);
+    padding: 2rem;
+    border-radius: var(--br-card);
+    box-shadow: var(--shadow);
+}
+
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--clr-neutral-200);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.booking-id {
+    font-weight: var(--fw-bold);
+    font-size: 1.25rem;
+}
+
+.stay-dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    border-bottom: 1px solid var(--clr-neutral-200);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.date-block time {
+    display: block;
+    font-weight: var(--fw-bold);
+    font-size: 1.125rem;
+    margin-block: 0.25rem;
+}
+
+.time-stamp {
+    font-size: 0.875rem;
+    color: var(--clr-neutral-400);
+}
+
+.property-summary {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    border-bottom: 1px solid var(--clr-neutral-200);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.property-summary img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.property-summary h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.property-summary address {
+    font-style: normal;
+    color: var(--clr-neutral-400);
+    font-size: 0.875rem;
+}
+
+.pricing-breakdown h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+}
+
+.price-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.price-list .total-row {
+    border-top: 1px dashed var(--clr-neutral-400);
+    padding-top: 1rem;
+    margin-top: 1rem;
+    font-size: 1.25rem;
+}
+
+.info-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--clr-primary-400);
+}
+
+.info-block {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+}
+
+.info-content h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+}
+
+.wifi-name,
+.wifi-password {
+    margin-bottom: 0.25rem;
+}
+
+.host-note {
+    background-color: var(--clr-neutral-200);
+    padding: 1.5rem;
+    border-radius: 12px;
+    align-items: flex-start;
+}
+
+.host-note .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.host-text {
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.host-name {
+    display: block;
+    font-weight: var(--fw-medium);
+    font-style: normal;
+    font-size: 0.875rem;
+}
+
+.action-footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background-color: var(--clr-primary-400);
+    color: var(--clr-neutral-100);
+    flex: 1;
+}
+
+.btn-secondary {
+    background-color: var(--clr-neutral-200);
+    color: var(--clr-neutral-900);
+    font-size: 0.875rem;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--clr-neutral-400);
+    color: var(--clr-neutral-900);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--clr-primary-400);
+    padding: 0;
+    text-decoration: underline;
+    font-weight: var(--fw-bold);
+    margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .booking-layout-grid {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+    }
+}
