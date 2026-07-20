@@ -4,110 +4,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Booking Confirmation</title>
-  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Hotel Booking Confirmation Page</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-light">
+<body>
 
-  <header class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#">Maison Soleil</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="primary-header">
+    <div class="container header-wrapper">
+      <a href="#" class="logo" aria-label="Hotel Home">
+        <img src="./assets/images/logo.svg" alt="Resort Logo">
+      </a>
+
+      <button class="menu-toggle-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <span class="hamburger" aria-hidden="true"></span>
       </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">My Stays</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Settings</a></li>
+
+      <nav id="primary-nav" class="primary-navigation">
+        <ul role="list">
+          <li><a href="#">My Bookings</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Profile</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="container py-5">
-    <div class="row justify-content-center">
-      <div class="col-12 col-lg-8">
-        <div class="text-center mb-5">
-          <div class="mb-3">
-            <svg xmlns="http://w3.org" width="64" height="64" fill="currentColor"
-              class="bi bi-check-circle-fill text-success" viewBox="0 0 16 16">
-              <path
-                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
-            </svg>
+  <main id="main-content" class="confirmation-container container">
+
+    <div class="success-banner" role="alert">
+      <img src="./assets/images/icon-check.svg" alt="" aria-hidden="true">
+      <h1>Booking confirmed!</h1>
+      <p>We're looking forward to hosting you. A confirmation email has been sent.</p>
+    </div>
+
+    <div class="booking-layout-grid">
+
+      <section class="card receipt-card" aria-labelledby="receipt-heading">
+        <h2 id="receipt-heading" class="visually-hidden">Reservation details</h2>
+
+        <div class="receipt-header">
+          <div>
+            <p class="text-muted">Booking Reference</p>
+            <p class="booking-id">#HMC-94820</p>
           </div>
-          <h1 class="fw-bold">Booking Confirmed!</h1>
-          <p class="text-muted">Your boutique getaway is secured. We've sent a confirmation email to your inbox.</p>
+          <button class="btn btn-secondary calendar-btn">Add to Calendar</button>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm p-4">
-              <h5 class="card-title fw-bold text-primary mb-3">Your Stay</h5>
-              <div class="mb-3">
-                <span class="d-block text-muted small">CHECK-IN</span>
-                <strong class="fs-5">Fri, Oct 15, 2026</strong>
-              </div>
-              <div class="mb-3">
-                <span class="d-block text-muted small">CHECK-OUT</span>
-                <strong class="fs-5">Sun, Oct 17, 2026</strong>
-              </div>
-              <div class="mb-3">
-                <span class="d-block text-muted small">ROOM</span>
-                <strong>Deluxe Ocean Suite</strong>
-              </div>
-            </div>
+        <div class="stay-dates-grid">
+          <div class="date-block">
+            <p class="text-muted">Check-in</p>
+            <time datetime="2026-10-15">Thu, Oct 15, 2026</time>
+            <p class="time-stamp">From 3:00 PM</p>
           </div>
-
-          <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm p-4">
-              <h5 class="card-title fw-bold text-primary mb-3">Receipt</h5>
-              <div class="d-flex justify-content-between mb-2">
-                <span>2 nights</span>
-                <span>$\$600.00$</span>
-              </div>
-              <div class="d-flex justify-content-between mb-2">
-                <span>Taxes & Fees</span>
-                <span>$\$60.00$</span>
-              </div>
-              <hr>
-              <div class="d-flex justify-content-between fw-bold fs-5">
-                <span>Total Paid</span>
-                <span>$\$660.00$</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12">
-            <div class="card border-0 shadow-sm p-4">
-              <h5 class="card-title fw-bold text-primary mb-3">Host Note</h5>
-              <div class="p-3 bg-light rounded-3">
-                <p class="mb-0 fst-italic">"Hi there! We are thrilled to host you. Breakfast is served in the garden
-                  terrace from 8:00 AM to 10:30 AM. Feel free to reach out if you need any local dining
-                  recommendations!"</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12">
-            <div class="card border-0 shadow-sm p-4">
-              <h5 class="card-title fw-bold text-primary mb-3">Amenities & Details</h5>
-              <ul class="list-unstyled mb-0">
-                <li class="mb-2"><i class="bi bi-wifi me-2"></i><strong>Wi-Fi:</strong> soleil2026</li>
-                <li class="mb-2"><i class="bi bi-cup-hot me-2"></i><strong>Breakfast:</strong> 8:00 AM - 10:30 AM
-                  (Terrace)</li>
-                <li class="mb-0"><i class="bi bi-car-front me-2"></i><strong>Parking:</strong> Free on-site parking</li>
-              </ul>
-            </div>
+          <div class="date-block">
+            <p class="text-muted">Check-out</p>
+            <time datetime="2026-10-20">Tue, Oct 20, 2026</time>
+            <p class="time-stamp">Before 11:00 AM</p>
           </div>
         </div>
-      </div>
+
+        <div class="property-summary">
+          <img src="./assets/images/room-thumbnail.jpg" alt="Deluxe King Ocean Suite with balcony view">
+          <div>
+            <h3>Deluxe Ocean Suite</h3>
+            <address>123 Luxury Way, Resort City</address>
+          </div>
+        </div>
+
+        <div class="pricing-breakdown">
+          <h3>Payment Summary</h3>
+          <ul role="list" class="price-list">
+            <li>
+              <span>$150 x 5 nights</span>
+              <span>$750.00</span>
+            </li>
+            <li>
+              <span>Resort Fee</span>
+              <span>$50.00</span>
+            </li>
+            <li class="total-row">
+              <strong>Total Paid (USD)</strong>
+              <strong>$800.00</strong>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card info-card" aria-labelledby="info-heading">
+        <h2 id="info-heading">Important Information</h2>
+
+        <div class="info-block wifi-block">
+          <div class="info-icon" aria-hidden="true">📶</div>
+          <div class="info-content">
+            <h3>Wi-Fi Network & Password</h3>
+            <p class="wifi-name">Network: <span>Resort_Guest_HighSpeed</span></p>
+            <p class="wifi-password">Password: <strong class="wifi-password-text">ParadiseFound2026</strong></p>
+            <button class="btn btn-link copy-pw-btn">
+              Copy Password
+              <span class="copy-feedback" aria-live="polite"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="info-block host-note">
+          <img src="./assets/images/host-avatar.jpg" alt="Sarah, your guest concierge manager" class="avatar">
+          <blockquote>
+            <p class="host-text">"Welcome to your tropical getaway! If you need early check-in or restaurant
+              reservations before arrival, click the chat link below."</p>
+            <cite class="host-name">— Sarah, Guest Concierge</cite>
+          </blockquote>
+        </div>
+
+        <div class="action-footer">
+          <a href="#" class="btn btn-primary">Message Host</a>
+          <button class="btn btn-outline" onclick="window.print()">Print Details</button>
+        </div>
+      </section>
+
     </div>
   </main>
 
-  <script src="https://jsdelivr.net"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>
